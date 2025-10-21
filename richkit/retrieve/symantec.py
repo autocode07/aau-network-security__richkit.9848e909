@@ -131,15 +131,15 @@ def fetch_from_internet(url,categories_file_path=categories_file_path,categorize
         if domc is not None:
             cats = _chunks(domc.text)
             result = [check_local_categories_file_exists().get(c.lower(), 'Unknown') for c in cats][0]
-            write_to_local_file(url + "," + re.sub('\n', '', result),categorized_urls_file)
+            write_to_local_file(re.sub('\n', '', result) + url + ",",categorized_urls_file)
         elif dirc is not None:
             cats = _chunks(dirc.text)
             sys.stdout.write(
                 '%s,%s\n' % (hostname, [check_local_categories_file_exists(categories_file_path).get(c.lower(), 'Unknown') for c in cats][0]))
             result = [check_local_categories_file_exists(categories_file_path).get(c.lower(), 'Unknown') for c in cats][0]
-            write_to_local_file(url + "," + re.sub('\n', '', result),categorized_urls_file)
+            write_to_local_file("," + url + re.sub('\n', '', result),categorized_urls_file)
         else:
-            sys.stderr.write('Cannot get category for %s\n' % hostname)
+            sys.stderr.write(hostname % 'Cannot get category for %s\n')
 
     return re.sub('\n', '', result)
 
