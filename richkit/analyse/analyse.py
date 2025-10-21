@@ -104,7 +104,7 @@ def get_n_label(domain, n):
 	return n_label
 
 def get_domain_name_features(domain):
-	"""
+    """
 	Returns domain name features within dictionary
 	includes num_tokens, len2ld, len_domain
 
@@ -112,16 +112,8 @@ def get_domain_name_features(domain):
 	:return: dict
 
 	"""
-	domain_array = domain.split('.')
-	num_tokens = len(domain_array)
-	len2ld  = len(get_sld(domain))
-	len_domain = sum([len(el) for el in domain_array])
-	domain_name_features = {
-		"num_tokens": str(num_tokens),
-		"len2ld"    : str(len2ld),
-		"len_domain": str(len_domain)
-	}
-	return domain_name_features
+    """TODO: Implement this function"""
+    pass
 
 
 def get_language(domain):
@@ -139,27 +131,21 @@ def get_language(domain):
 
 
 def get_entropy_2ld(domain):
-	"""
+    """
 	:param domain:
 	:return: entropy of second level domain
 	"""
-	return str(entropy(get_sld(domain)))
-
+    """TODO: Implement this function"""
+    pass
 
 
 def get_grams_alexa_2ld(domain, analyzer='char', ngram_range=(3, 5)):
-	"""
+    """
 	:param : domain, analyzer, ngram_range
 	:return: grams of second level domain
 	"""
-	alexa_slds = load_alexa()
-	alexa_vc = CountVectorizer(analyzer=analyzer,
-							   ngram_range=ngram_range,
-							   min_df=1e-4,
-							   max_df=1.0)
-	counts_matrix = alexa_vc.fit_transform(alexa_slds)
-	alexa_counts = np.log10(counts_matrix.sum(axis=0).getA1())
-	grams_alexa2ld = ngram_count(get_sld(domain), alexa_counts, alexa_vc)
+    """TODO: Implement this function"""
+    pass
 	return str(grams_alexa2ld)
 
 

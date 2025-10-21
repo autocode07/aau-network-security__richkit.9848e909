@@ -18,15 +18,8 @@ class WordMatcher(object):
 
     @classmethod
     def fetch_words(cls, url=None):
-        url = url or cls.MASTERURL
-
-        logger.info('Fetching word list from server ...')
-        response = requests.get(url, stream=True)
-        if response.status_code == 200:
-            with open(cls.MASTERFILE, 'wb') as file:
-                file.write(response.content)
-        else:
-            logger.error('Error while downloading the word list response code %s ',str(response.status_code))
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def load_words(cls):
@@ -164,22 +157,9 @@ class TldMatcher(object):
         for start in range(len(chunks) - 1, -1, -1):
             test = '.'.join(chunks[start:])
             startest = '.'.join(['*'] + chunks[start + 1:])
-
-            if test in TldMatcher.TLDS or startest in TldMatcher.TLDS:
-                best_match = test
-
-        #return an Error since is not clear on the PS List which is the TLD of the domain marked with '!'
-        if best_match in TldMatcher.No_TLDS:
-            raise NotImplementedError()
-
-        return best_match
-
-    def get_2ld(self, url):
-        urls = url.split('.')
-        tlds = self.get_tld(url).split('.')
-        return urls[-1 - len(tlds)]
-
-    def get_nld(self, url, n):
+    def get_tld(self, url):
+        """TODO: Implement this function"""
+        pass
         urls = url.split('.')
         tlds = self.get_tld(url).split('.')
         return urls[-n - len(tlds)]

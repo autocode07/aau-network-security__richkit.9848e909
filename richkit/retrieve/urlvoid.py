@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 ASN_REGEX = re.compile('AS\\d{1,10}')
 
 
-class URLVoid(object):
+class URLVoid():
 
     def __init__(self, domain):
         self.domain = domain

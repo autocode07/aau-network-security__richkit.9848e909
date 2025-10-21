@@ -108,8 +108,8 @@ def check_local_categories_file_exists(categories_file_path=categories_file_path
 
 
 def _chunks(s):
-    # Original: https://github.com/allfro/sploitego/blob/master/src/sploitego/webtools/bluecoat.py
-    return [s[i:i + 2] for i in range(0, len(s), 2)]
+    """TODO: Implement this function"""
+    pass
 
 
 ## if there is no info related with link  then call for api and append it to categorized_url.txt

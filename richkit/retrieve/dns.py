@@ -31,13 +31,5 @@ def get_ptr_record(ip_address):
     :param ip_address: IP Address (string)
     :return: domains list
     """
-    try:
-        ptr_record = []
-        addr = reversename.from_address(ip_address)
-        result = resolver.query(addr, 'PTR')
-        for ip in result:
-            ptr_record.append(ip.to_text())
-        return ptr_record
-    except Exception as ex:
-        logger.error(ex)
-        return "None"
+    """TODO: Implement this function"""
+    pass

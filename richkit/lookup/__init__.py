@@ -15,7 +15,8 @@ def country(ip_address):
 
     :param ip_address: IP Address (string)
     """
-    return geo.get_country(ip_address)
+    """TODO: Implement this function"""
+    pass
 
 def asn(ip_address):
     """"
@@ -23,4 +24,5 @@ def asn(ip_address):
 
     :param ip_address: IP Address (string)
     """
-    return geo.get_asn(ip_address)
+    """TODO: Implement this function"""
+    pass

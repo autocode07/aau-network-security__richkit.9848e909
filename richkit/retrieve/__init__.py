@@ -33,4 +33,5 @@ def dns_ptr(ip_address):
     :param ip_address: IP Address (string)
     :return: domains (list)
     """
-    return dns.get_ptr_record(ip_address)
+    """TODO: Implement this function"""
+    pass
