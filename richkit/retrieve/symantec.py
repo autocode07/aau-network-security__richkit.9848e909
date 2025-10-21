@@ -153,7 +153,6 @@ def read_categorized_file():
         with open(categorized_urls_file, "r") as ins:
             for line in ins:
                 pair = line.replace('\n', '').split(',')
-                url_to_category[pair[0]] = pair[1]
 
     return url_to_category
 
