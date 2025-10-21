@@ -87,16 +87,6 @@ def load_categories(name):
     if not name:
         return None
     d = {}
-    try:
-        f = open(name, 'r')
-        data = f.read()
-        d = ast.literal_eval(data)
-        f.close()
-    except FileNotFoundError as e:
-        return {}
-    except OSError as er:
-        f.close()
-        os.exit(1)
     return d
 
 
